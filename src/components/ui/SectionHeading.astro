@@ -1,0 +1,58 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  /** Heading level. Use 1 for page titles, 2 for sections. */
+  level?: 1 | 2;
+  id?: string;
+}
+
+const { eyebrow, title, description, level = 2, id } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+
+<div class="section-heading">
+  <div>
+    {eyebrow && <p class="eyebrow mono">{eyebrow}</p>}
+    <Heading id={id} class:list={[level === 1 ? 'title-page' : 'title-section']}>{title}</Heading>
+    {description && <p class="description muted">{description}</p>}
+  </div>
+  <slot />
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+  }
+
+  .eyebrow::before {
+    content: '// ';
+    opacity: 0.6;
+  }
+
+  .title-page {
+    font-size: var(--text-3xl);
+  }
+
+  .title-section {
+    font-size: var(--text-2xl);
+  }
+
+  .description {
+    max-width: 60ch;
+    margin-top: var(--space-3);
+    font-size: var(--text-lg);
+  }
+</style>

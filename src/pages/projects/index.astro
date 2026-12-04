@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProjectCard from '@/components/projects/ProjectCard.astro';
+import ProjectFilter from '@/components/projects/ProjectFilter.astro';
+import { getSortedProjects } from '@/lib/projects/getSortedProjects';
+import { getProjectCategories } from '@/lib/projects/getProjectCategories';
+
+const projects = await getSortedProjects();
+const categories = getProjectCategories(projects);
+---
+
+<BaseLayout title="Projects" description="Web apps, games and AI experiments built by Randy Calunod.">
+  <div class="container page">
+    <SectionHeading level={1} eyebrow="work" title="Projects" description="Selected applications, games and experiments.">
+      <p class="count mono muted" data-project-count aria-live="polite">{projects.length} projects</p>
+    </SectionHeading>
+    <ProjectFilter categories={categories} />
+    <div class="grid" data-project-grid>
+      {projects.map((project) => <ProjectCard project={project} headingLevel="h2" />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initProjectFilter } from '@/lib/client/projects/initProjectFilter';
+  initProjectFilter();
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-5);
+  }
+
+  .grid > :global([hidden]) {
+    display: none;
+  }
+
+  .count {
+    font-size: var(--text-sm);
+  }
+</style>

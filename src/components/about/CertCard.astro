@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import type { Certification } from '@/data/certifications';
+
+interface Props {
+  certification: Certification;
+}
+
+const { title, issuer, description, url, badge } = Astro.props.certification;
+---
+
+<article class="cert">
+  <Image src={badge} alt={`${title} badge`} width={120} densities={[1, 2]} />
+  <div class="text">
+    <p class="issuer mono">{issuer}</p>
+    <h3>{title}</h3>
+    <p class="muted">{description}</p>
+    <Button href={url} variant="ghost" icon="lucide:arrow-up-right" external>Verify on Credly</Button>
+  </div>
+</article>
+
+<style>
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .cert :global(img) {
+    flex-shrink: 0;
+    width: 120px;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .issuer {
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .text :global(.btn) {
+    margin-left: calc(-1 * var(--space-2));
+  }
+
+  @media (max-width: 520px) {
+    .cert {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

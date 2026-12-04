@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '@/data/site';
+import profile from '@/assets/images/profile.jpg';
+
+const facts = [
+  { label: 'Course', value: site.course },
+  { label: 'Year', value: site.year },
+  { label: 'Based in', value: site.location },
+];
+---
+
+<div class="bio">
+  <div class="photo">
+    <Image src={profile} alt={`Portrait of ${site.name}`} widths={[240, 480]} sizes="240px" />
+  </div>
+  <div class="text">
+    <p class="lead">
+      Hi, I'm <strong>{site.name}</strong>, an Information Technology student based in Ozamiz City, Misamis Occidental.
+    </p>
+    <p>
+      I have a strong passion for technology and software development. My goal is to craft efficient, dynamic and
+      user-centric applications, blending technical fundamentals with modern design principles. Whether it's backend
+      logic, networking protocols or intuitive user interfaces, I'm constantly learning and adapting in this
+      fast-paced industry.
+    </p>
+    <p>
+      When I'm not coding or studying, I express my creative side through singing, playing musical instruments and
+      drawing. I believe an analytical mind paired with a creative spirit is the ultimate formula for problem-solving.
+    </p>
+    <dl class="facts">
+      {
+        facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="motto mono">&gt; "{site.motto}"</p>
+  </div>
+</div>
+
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .photo {
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow-accent);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 68ch;
+    color: var(--color-text-muted);
+  }
+
+  .lead {
+    color: var(--color-text);
+    font-size: var(--text-lg);
+  }
+
+  strong {
+    color: var(--color-accent);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  dd {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .motto {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .bio {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      width: 160px;
+    }
+  }
+</style>

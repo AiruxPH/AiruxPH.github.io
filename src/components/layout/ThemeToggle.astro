@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle colour theme" aria-pressed="false">
+  <Icon name="lucide:sun" class="icon icon-sun" aria-hidden="true" />
+  <Icon name="lucide:moon" class="icon icon-moon" aria-hidden="true" />
+</button>
+
+<script>
+  import { initThemeToggle } from '@/lib/client/theme/initThemeToggle';
+  initThemeToggle();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-accent);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.94);
+  }
+
+  .icon {
+    grid-area: 1 / 1;
+    width: 18px;
+    height: 18px;
+    transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+  }
+
+  /* Show the icon of the theme you would switch TO. */
+  :global([data-theme='dark']) .icon-moon,
+  :global([data-theme='light']) .icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+</style>

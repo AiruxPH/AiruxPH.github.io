@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import GalleryGrid from '@/components/gallery/GalleryGrid.astro';
+import Lightbox from '@/components/gallery/Lightbox.astro';
+import { galleryPhotos } from '@/data/gallery';
+---
+
+<BaseLayout title="Gallery" description="Photos of Randy Calunod.">
+  <div class="container page">
+    <SectionHeading level={1} eyebrow="moments" title="Gallery" description="A few snapshots. Click any photo to view it larger. Use the arrow keys or swipe to browse." />
+    <GalleryGrid photos={galleryPhotos} />
+  </div>
+  <Lightbox />
+</BaseLayout>
