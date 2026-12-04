@@ -1,0 +1,135 @@
+---
+import { Icon } from 'astro-icon/components';
+import { navItems, site } from '@/data/site';
+import { emails, socials } from '@/data/socials';
+
+const year = new Date().getFullYear();
+const linkedSocials = socials.filter((social) => social.href);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="mono"><span class="accent">&gt;_</span> {site.handle}</p>
+      <p class="muted">{site.tagline}</p>
+      <ul class="emails">
+        {emails.map((email) => <li><a href={`mailto:${email}`}>{email}</a></li>)}
+      </ul>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <ul class="footer-socials" aria-label="Social profiles">
+      {
+        linkedSocials.map((social) => (
+          <li>
+            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} (opens in new tab)`}>
+              <Icon name={social.icon} aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="container footer-bottom">
+    <p class="muted">&copy; {year} {site.name}. Built with Astro.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+    font-size: var(--text-sm);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-5);
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .emails a,
+  .footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .emails a:hover,
+  .footer-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-links {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+
+  .footer-socials a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .footer-socials a:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .footer-socials :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-bottom {
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 767px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      column-gap: var(--space-5);
+    }
+
+    .footer-socials {
+      flex-wrap: wrap;
+    }
+  }
+</style>

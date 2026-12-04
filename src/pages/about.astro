@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Bio from '@/components/about/Bio.astro';
+import SkillsGrid from '@/components/about/SkillsGrid.astro';
+import CertCard from '@/components/about/CertCard.astro';
+import HobbyList from '@/components/about/HobbyList.astro';
+import { certifications } from '@/data/certifications';
+---
+
+<BaseLayout title="About" description="About Randy Calunod: IT student, developer and creative from Ozamiz City.">
+  <div class="container page">
+    <SectionHeading level={1} eyebrow="about" title="About me" />
+    <Bio />
+
+    <section id="skills" class="block" aria-labelledby="skills-title">
+      <SectionHeading id="skills-title" eyebrow="skills" title="Technical skills" description="Technologies and tools I use in coursework and projects." />
+      <SkillsGrid />
+    </section>
+
+    <section id="certifications" class="block" aria-labelledby="certs-title">
+      <SectionHeading id="certs-title" eyebrow="credentials" title="Certifications" />
+      <div class="certs">
+        {certifications.map((certification) => <CertCard certification={certification} />)}
+      </div>
+    </section>
+
+    <section id="beyond-code" class="block" aria-labelledby="hobbies-title">
+      <SectionHeading id="hobbies-title" eyebrow="off the clock" title="Beyond code" description="What keeps me creative when I'm away from the keyboard." />
+      <HobbyList />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .block {
+    margin-top: var(--space-9);
+  }
+
+  .certs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-4);
+  }
+</style>

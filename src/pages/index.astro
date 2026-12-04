@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
+import SkillsSnapshot from '@/components/home/SkillsSnapshot.astro';
+import { getFeaturedProjects } from '@/lib/projects/getFeaturedProjects';
+
+const featured = await getFeaturedProjects(3);
+---
+
+<BaseLayout>
+  <Hero />
+  <FeaturedProjects projects={featured} />
+  <SkillsSnapshot />
+</BaseLayout>

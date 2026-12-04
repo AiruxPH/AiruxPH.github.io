@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tag from '@/components/ui/Tag.astro';
+import { formatProjectStatus } from '@/lib/projects/formatProjectStatus';
+
+interface Props {
+  data: CollectionEntry<'projects'>['data'];
+}
+
+const { category, stack, role, status } = Astro.props.data;
+---
+
+<dl class="meta">
+  <div>
+    <dt>Category</dt>
+    <dd><Tag tone="accent">{category}</Tag></dd>
+  </div>
+  <div>
+    <dt>Status</dt>
+    <dd><Tag tone={status === 'live' ? 'success' : 'warning'}>{formatProjectStatus(status)}</Tag></dd>
+  </div>
+  {
+    role && (
+      <div>
+        <dt>Role</dt>
+        <dd>{role}</dd>
+      </div>
+    )
+  }
+  <div class="stack">
+    <dt>Stack</dt>
+    <dd>{stack.map((item) => <Tag>{item}</Tag>)}</dd>
+  </div>
+</dl>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .stack {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+  }
+</style>

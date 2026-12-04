@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+import profile from '@/assets/images/profile.jpg';
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="intro rise">
+    <p class="status mono"><span class="dot" aria-hidden="true"></span> {site.role} · {site.year}</p>
+    <h1 id="hero-title">
+      Hi, I'm <span class="accent">Randy</span>.<br />
+      I build things for the web.
+    </h1>
+    <p class="lead">
+      {site.tagline} Currently studying {site.course} in Ozamiz City, Philippines.
+    </p>
+    <div class="actions">
+      <Button href="/projects" icon="lucide:arrow-right">View projects</Button>
+      <Button href="/contact" variant="secondary">Get in touch</Button>
+    </div>
+    <p class="location muted"><Icon name="lucide:map-pin" aria-hidden="true" /> {site.location}</p>
+  </div>
+
+  <div class="portrait rise" style="animation-delay: 120ms">
+    <div class="frame">
+      <Image src={profile} alt={`Portrait of ${site.name}`} widths={[280, 560]} sizes="280px" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="terminal mono" aria-hidden="true">
+      <p><span class="accent">$</span> whoami</p>
+      <p class="muted">{site.handle.toLowerCase()} — "{site.motto}"</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: var(--space-8);
+    padding-block: var(--space-9) var(--space-8);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-success) 20%, transparent);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.035em;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .lead {
+    max-width: 52ch;
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .location {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .location :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .portrait {
+    position: relative;
+    justify-self: center;
+  }
+
+  .frame {
+    width: min(280px, 70vw);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 28px;
+    box-shadow: var(--glow-accent);
+    transform: rotate(-2deg);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .terminal {
+    position: absolute;
+    right: -24px;
+    bottom: -28px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elevated);
+    box-shadow: var(--shadow-card);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+      padding-block: var(--space-7);
+    }
+
+    .portrait {
+      order: -1;
+      justify-self: start;
+    }
+
+    .terminal {
+      right: auto;
+      left: 55%;
+    }
+  }
+</style>

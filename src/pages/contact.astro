@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import EmailCard from '@/components/contact/EmailCard.astro';
+import SocialLinks from '@/components/contact/SocialLinks.astro';
+---
+
+<BaseLayout title="Contact" description="Get in touch with Randy Calunod via email or social platforms.">
+  <div class="container page">
+    <SectionHeading
+      level={1}
+      eyebrow="get in touch"
+      title="Contact"
+      description="Feel free to reach out for collaborations, questions or just to say hello."
+    />
+    <EmailCard />
+    <SocialLinks />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initCopyButtons } from '@/lib/client/clipboard/initCopyButtons';
+  initCopyButtons();
+</script>

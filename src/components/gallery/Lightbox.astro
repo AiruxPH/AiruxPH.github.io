@@ -1,0 +1,128 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <div class="toolbar">
+    <p class="counter mono" data-lightbox-counter aria-live="polite"></p>
+    <button type="button" class="icon-btn" data-lightbox-close aria-label="Close viewer">
+      <Icon name="lucide:x" aria-hidden="true" />
+    </button>
+  </div>
+  <figure>
+    <img data-lightbox-image alt="" decoding="async" />
+  </figure>
+  <button type="button" class="icon-btn nav prev" data-lightbox-prev aria-label="Previous photo">
+    <Icon name="lucide:chevron-left" aria-hidden="true" />
+  </button>
+  <button type="button" class="icon-btn nav next" data-lightbox-next aria-label="Next photo">
+    <Icon name="lucide:chevron-right" aria-hidden="true" />
+  </button>
+</dialog>
+
+<script>
+  import { initLightbox } from '@/lib/client/lightbox/initLightbox';
+  initLightbox();
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overscroll-behavior: contain;
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    animation: fade 200ms ease;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(3 6 10 / 0.92);
+    backdrop-filter: blur(6px);
+  }
+
+  .toolbar {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .counter {
+    font-size: var(--text-sm);
+    opacity: 0.8;
+  }
+
+  figure {
+    pointer-events: none;
+  }
+
+  figure img {
+    max-width: min(92vw, 1600px);
+    max-height: 82dvh;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .icon-btn:hover {
+    border-color: #22d3ee;
+    background: rgb(34 211 238 / 0.18);
+  }
+
+  .icon-btn :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .prev {
+    left: var(--space-4);
+  }
+
+  .next {
+    right: var(--space-4);
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .nav {
+      top: auto;
+      bottom: var(--space-5);
+      transform: none;
+    }
+  }
+</style>

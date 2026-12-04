@@ -1,0 +1,35 @@
+---
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+  live?: string;
+  source?: string;
+}
+
+const { live, source } = Astro.props;
+---
+
+{
+  (live || source) && (
+    <div class="links">
+      {live && (
+        <Button href={live} icon="lucide:arrow-up-right" external>
+          Live demo
+        </Button>
+      )}
+      {source && (
+        <Button href={source} variant="secondary" icon="simple-icons:github" external>
+          Source code
+        </Button>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
