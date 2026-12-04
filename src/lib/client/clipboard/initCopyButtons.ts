@@ -6,6 +6,8 @@ export function initCopyButtons(): void {
   const timers = new WeakMap<HTMLButtonElement, number>();
 
   buttons.forEach((button) => {
+    if (button.dataset.copyBound === 'true') return;
+    button.dataset.copyBound = 'true';
     button.addEventListener('click', async () => {
       const value = button.dataset.copy ?? '';
       const ok = await copyText(value);

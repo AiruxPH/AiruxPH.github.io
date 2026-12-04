@@ -1,18 +1,27 @@
 ---
 /**
- * Blocking inline script: sets data-theme before first paint to avoid a flash of the wrong theme.
- * Must stay inline (cannot import modules). Keep the storage key in sync with themeConstants.ts.
+ * Blocking inline script: sets data-theme before first paint and after Astro View Transition swaps
+ * so there is never a flash of the wrong theme.
+ * Keep the storage key in sync with themeConstants.ts.
  */
 ---
 
 <script is:inline>
   (function () {
-    var theme = 'dark';
-    try {
-      var stored = localStorage.getItem('airux-theme');
-      if (stored === 'dark' || stored === 'light') theme = stored;
-      else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
-    } catch (e) {}
-    document.documentElement.dataset.theme = theme;
+    function applyInitialTheme() {
+      var theme = 'dark';
+      try {
+        var stored = localStorage.getItem('airux-theme');
+        if (stored === 'dark' || stored === 'light') theme = stored;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    }
+
+    applyInitialTheme();
+    if (!window.__themeSwapBound) {
+      window.__themeSwapBound = true;
+      document.addEventListener('astro:after-swap', applyInitialTheme);
+    }
   })();
 </script>

@@ -11,7 +11,7 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<section class="container section" aria-labelledby="featured-title">
+<section class="container section" data-reveal aria-labelledby="featured-title">
   <SectionHeading id="featured-title" eyebrow="selected work" title="Featured projects" description="A few things I've built recently.">
     <Button href="/projects" variant="ghost" icon="lucide:arrow-right">All projects</Button>
   </SectionHeading>

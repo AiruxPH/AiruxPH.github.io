@@ -4,7 +4,7 @@ summary: Mobile pickleball game built with Flutter and Flame.
 category: Games
 stack: [Flutter, Flame, Dart]
 source: https://github.com/AiruxPH/pickle_ball_game
-featured: true
+featured: false
 order: 3
 status: in-progress
 ---

@@ -9,7 +9,7 @@ import { Icon } from 'astro-icon/components';
 
 <script>
   import { initThemeToggle } from '@/lib/client/theme/initThemeToggle';
-  initThemeToggle();
+  document.addEventListener('astro:page-load', initThemeToggle);
 </script>
 
 <style>

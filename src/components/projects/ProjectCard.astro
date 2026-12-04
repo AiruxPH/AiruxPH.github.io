@@ -11,12 +11,12 @@ interface Props {
 }
 
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, category, stack, cover, status } = project.data;
+const { title, summary, category, stack, cover, status, publication } = project.data;
 const Heading = headingLevel;
 const href = `/projects/${project.id}`;
 ---
 
-<article class="project-card" data-category={category}>
+<article class="project-card" data-category={category} data-interactive-card>
   <div class="cover">
     {
       cover ? (
@@ -30,6 +30,7 @@ const href = `/projects/${project.id}`;
     <div class="meta">
       <Tag tone="accent">{category}</Tag>
       {status !== 'live' && <Tag tone="warning">{formatProjectStatus(status)}</Tag>}
+      {publication && <Tag tone="success">Paper forthcoming</Tag>}
     </div>
     <Heading class="title">
       <a href={href}>{title}</a>

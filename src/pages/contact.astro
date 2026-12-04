@@ -20,5 +20,5 @@ import SocialLinks from '@/components/contact/SocialLinks.astro';
 
 <script>
   import { initCopyButtons } from '@/lib/client/clipboard/initCopyButtons';
-  initCopyButtons();
+  document.addEventListener('astro:page-load', initCopyButtons);
 </script>

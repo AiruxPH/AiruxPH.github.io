@@ -1,15 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
+import InteractiveTerminal from '@/components/home/InteractiveTerminal.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
 import SkillsSnapshot from '@/components/home/SkillsSnapshot.astro';
 import { getFeaturedProjects } from '@/lib/projects/getFeaturedProjects';
+import { getSortedProjects } from '@/lib/projects/getSortedProjects';
 
-const featured = await getFeaturedProjects(3);
+const [featured, allProjects] = await Promise.all([getFeaturedProjects(3), getSortedProjects()]);
 ---
 
 <BaseLayout>
   <Hero />
+  <InteractiveTerminal projects={allProjects} />
   <FeaturedProjects projects={featured} />
   <SkillsSnapshot />
 </BaseLayout>

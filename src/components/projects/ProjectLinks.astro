@@ -2,19 +2,26 @@
 import Button from '@/components/ui/Button.astro';
 
 interface Props {
+  website?: string;
   live?: string;
   source?: string;
 }
 
-const { live, source } = Astro.props;
+const { website, live, source } = Astro.props;
+const liveLabel = website ? 'Web app demo' : 'Live demo';
 ---
 
 {
-  (live || source) && (
+  (website || live || source) && (
     <div class="links">
+      {website && (
+        <Button href={website} icon="lucide:globe" external>
+          Project website
+        </Button>
+      )}
       {live && (
-        <Button href={live} icon="lucide:arrow-up-right" external>
-          Live demo
+        <Button href={live} variant={website ? 'secondary' : 'primary'} icon="lucide:arrow-up-right" external>
+          {liveLabel}
         </Button>
       )}
       {source && (

@@ -8,7 +8,7 @@ import { emails } from '@/data/socials';
   <ul class="email-list">
     {
       emails.map((email) => (
-        <li class="email-card">
+        <li class="email-card" data-interactive-card>
           <div class="email-info">
             <Icon name="lucide:mail" class="mail-icon" aria-hidden="true" />
             <a href={`mailto:${email}`} class="email-link mono">

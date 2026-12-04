@@ -24,7 +24,7 @@ const categories = getProjectCategories(projects);
 
 <script>
   import { initProjectFilter } from '@/lib/client/projects/initProjectFilter';
-  initProjectFilter();
+  document.addEventListener('astro:page-load', initProjectFilter);
 </script>
 
 <style>

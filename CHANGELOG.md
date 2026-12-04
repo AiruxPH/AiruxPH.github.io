@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here with timestamps, reasons for change, and root causes for fixes.
 
+## [2.1.0] — On-Site Certificates, Interactivity & FreshKeep (`remake/astro`)
+
+### 2026-12-04T22:22:00+08:00 — On-Site Cisco CCNA Certificate Viewer (`/about`)
+- **Change:** Added both Cisco CCNA PDFs to `public/certificates/` and high-resolution PNG renders to `src/assets/certifications/`; updated `src/data/certifications.ts` and `src/components/about/CertCard.astro`; created `src/components/about/CertModal.astro` and `src/lib/client/certs/` (`certModalTypes.ts`, `openCertModal.ts`, `toggleCertZoom.ts`, `initCertModal.ts`).
+- **Reason:** Allow visitors to inspect both CCNA certificates (**Introduction to Networks** and **Switching, Routing, and Wireless Essentials**) directly on-site with zoom and PDF download instead of leaving for Credly.
+
+### 2026-12-04T22:24:00+08:00 — FreshKeep Project & `Mobile` Category
+- **Change:** Added `'Mobile'` to `src/content.config.ts` and `src/lib/projects/getCategoryIcon.ts`, plus optional `website` and `publication` schema fields; created `src/content/projects/freshkeep.md` (featured, Flutter/Dart/Firebase, website + web app demo + forthcoming paper badge); unfeatured `flutter-pickleball-game.md` to keep 3 featured projects on Home; updated `ProjectCard.astro`, `ProjectLinks.astro`, `ProjectMeta.astro`, and `src/pages/projects/[slug].astro`.
+- **Reason:** Showcase the new FreshKeep mobile project, its Firebase testing demo, and its forthcoming research paper.
+
+### 2026-12-04T22:27:00+08:00 — Interactive Home Terminal Widget
+- **Change:** Removed the static `$ whoami` badge from `src/components/home/Hero.astro`; created `src/components/home/InteractiveTerminal.astro` and `src/lib/client/terminal/` (`terminalTypes.ts`, `autocompleteCommand.ts`, `runTerminalCommand.ts`, `initTerminal.ts`); wired it into `src/pages/index.astro`.
+- **Reason:** Give visitors an interactive CLI experience on the Home page with clickable command chips, Tab autocomplete, command history, live theme switching, and route navigation.
+
+### 2026-12-04T22:30:00+08:00 — Astro View Transitions & Micro-Interactions
+- **Change:** Enabled `<ClientRouter />` in `src/layouts/BaseLayout.astro`, updated `ThemeScript.astro` with `astro:after-swap` handling, created `src/lib/client/effects/` (`initCardGlow.ts`, `initScrollReveal.ts`), added spotlight/tilt and reveal CSS in `src/styles/global.css`, and updated all existing client scripts (`initThemeToggle`, `initMobileNav`, `initProjectFilter`, `initLightbox`, `initCopyButtons`) for `astro:page-load` safety.
+- **Reason:** Provide smooth page transitions, tactile card hover spotlight/tilt, and scroll-reveal animations while preventing theme flicker or duplicate event listeners.
+- **Cause & Fix (CSS selector):** Used `html.js-reveal [data-reveal]` instead of `:global(html.js-reveal)` in `src/styles/global.css` because `:global()` is only valid inside Astro component `<style>` blocks, not standalone stylesheets.
+
+---
+
 ## [2.0.0] — Astro + TypeScript Rewrite (`remake/astro`)
 
 ### 2026-12-04T21:24:00+08:00 — Tooling, Assets & Content Layer

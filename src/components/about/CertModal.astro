@@ -1,0 +1,161 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<dialog class="cert-modal" data-cert-modal aria-labelledby="cert-modal-title">
+  <div class="modal-bar">
+    <div class="modal-info">
+      <h2 id="cert-modal-title" data-cert-modal-title></h2>
+      <p class="mono muted" data-cert-modal-meta></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="tool-btn" data-cert-modal-zoom aria-pressed="false" aria-label="Toggle zoom">
+        <Icon name="lucide:zoom-in" aria-hidden="true" />
+        <span>Zoom</span>
+      </button>
+      <a class="tool-btn" data-cert-modal-pdf href="#" download>
+        <Icon name="lucide:download" aria-hidden="true" />
+        <span>PDF</span>
+      </a>
+      <a class="tool-btn" data-cert-modal-verify href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <Icon name="lucide:external-link" aria-hidden="true" />
+        <span>Credly</span>
+      </a>
+      <button type="button" class="close-btn" data-cert-modal-close aria-label="Close certificate viewer">
+        <Icon name="lucide:x" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div class="stage" data-cert-modal-stage>
+    <img data-cert-modal-image alt="" decoding="async" />
+  </div>
+</dialog>
+
+<script>
+  import { initCertModal } from '@/lib/client/certs/initCertModal';
+  document.addEventListener('astro:page-load', initCertModal);
+</script>
+
+<style>
+  .cert-modal {
+    width: min(94vw, 1040px);
+    max-width: min(94vw, 1040px);
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    box-shadow: 0 32px 80px -20px rgb(0 0 0 / 0.85);
+  }
+
+  .cert-modal[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cert-modal::backdrop {
+    background: rgb(3 6 10 / 0.88);
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .modal-info h2 {
+    font-size: var(--text-lg);
+  }
+
+  .modal-info p {
+    margin-top: 2px;
+    font-size: var(--text-xs);
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .tool-btn,
+  .close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .tool-btn[hidden] {
+    display: none;
+  }
+
+  .close-btn {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+  }
+
+  .tool-btn:hover,
+  .close-btn:hover,
+  .tool-btn[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .tool-btn :global(svg),
+  .close-btn :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+
+  .stage {
+    overflow: auto;
+    padding: var(--space-5);
+    display: grid;
+    place-items: center;
+    background: #0b0e14;
+  }
+
+  .stage img {
+    max-width: 100%;
+    max-height: 74dvh;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-sm);
+    cursor: zoom-in;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .stage.is-zoomed {
+    place-items: start;
+  }
+
+  .stage.is-zoomed img {
+    max-width: none;
+    max-height: none;
+    width: 155%;
+    cursor: zoom-out;
+  }
+</style>
