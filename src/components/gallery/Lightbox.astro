@@ -22,7 +22,7 @@ import { Icon } from 'astro-icon/components';
 
 <script>
   import { initLightbox } from '@/lib/client/lightbox/initLightbox';
-  initLightbox();
+  document.addEventListener('astro:page-load', initLightbox);
 </script>
 
 <style>

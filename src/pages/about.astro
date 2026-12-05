@@ -4,6 +4,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Bio from '@/components/about/Bio.astro';
 import SkillsGrid from '@/components/about/SkillsGrid.astro';
 import CertCard from '@/components/about/CertCard.astro';
+import CertModal from '@/components/about/CertModal.astro';
 import HobbyList from '@/components/about/HobbyList.astro';
 import { certifications } from '@/data/certifications';
 ---
@@ -13,23 +14,29 @@ import { certifications } from '@/data/certifications';
     <SectionHeading level={1} eyebrow="about" title="About me" />
     <Bio />
 
-    <section id="skills" class="block" aria-labelledby="skills-title">
+    <section id="skills" class="block" data-reveal aria-labelledby="skills-title">
       <SectionHeading id="skills-title" eyebrow="skills" title="Technical skills" description="Technologies and tools I use in coursework and projects." />
       <SkillsGrid />
     </section>
 
-    <section id="certifications" class="block" aria-labelledby="certs-title">
-      <SectionHeading id="certs-title" eyebrow="credentials" title="Certifications" />
+    <section id="certifications" class="block" data-reveal aria-labelledby="certs-title">
+      <SectionHeading
+        id="certs-title"
+        eyebrow="credentials"
+        title="Certifications"
+        description="Click any certificate to inspect it full-size or download the PDF."
+      />
       <div class="certs">
         {certifications.map((certification) => <CertCard certification={certification} />)}
       </div>
     </section>
 
-    <section id="beyond-code" class="block" aria-labelledby="hobbies-title">
+    <section id="beyond-code" class="block" data-reveal aria-labelledby="hobbies-title">
       <SectionHeading id="hobbies-title" eyebrow="off the clock" title="Beyond code" description="What keeps me creative when I'm away from the keyboard." />
       <HobbyList />
     </section>
   </div>
+  <CertModal />
 </BaseLayout>
 
 <style>
@@ -39,7 +46,7 @@ import { certifications } from '@/data/certifications';
 
   .certs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--space-4);
   }
 </style>

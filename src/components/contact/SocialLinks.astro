@@ -10,7 +10,7 @@ import { socials } from '@/data/socials';
       socials.map((social) => (
         <li>
           {social.href ? (
-            <a href={social.href} target="_blank" rel="noopener noreferrer" class="social-card social-link">
+            <a href={social.href} target="_blank" rel="noopener noreferrer" class="social-card social-link" data-interactive-card>
               <span class="social-head">
                 <Icon name={social.icon} class="platform-icon" aria-hidden="true" />
                 <Icon name="lucide:arrow-up-right" class="action-icon" aria-hidden="true" />
@@ -20,7 +20,7 @@ import { socials } from '@/data/socials';
               <span class="visually-hidden">(opens in new tab)</span>
             </a>
           ) : (
-            <div class="social-card social-static">
+            <div class="social-card social-static" data-interactive-card>
               <div class="social-head">
                 <Icon name={social.icon} class="platform-icon" aria-hidden="true" />
                 <button type="button" class="copy-chip" data-copy={social.handle} aria-label={`Copy ${social.label} handle ${social.handle}`}>

@@ -11,7 +11,8 @@ import type { LightboxItem, LightboxState } from './lightboxTypes';
 export function initLightbox(): void {
   const dialog = document.querySelector<HTMLDialogElement>('dialog[data-lightbox]');
   const triggers = [...document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')];
-  if (!dialog || triggers.length === 0) return;
+  if (!dialog || triggers.length === 0 || dialog.dataset.lightboxBound === 'true') return;
+  dialog.dataset.lightboxBound = 'true';
 
   const items: LightboxItem[] = triggers.map((trigger) => ({
     src: trigger.dataset.full ?? '',

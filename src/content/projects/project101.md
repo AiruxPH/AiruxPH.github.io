@@ -11,7 +11,11 @@ status: live
 
 ## Problem
 
-<!-- TODO: What problem does this project solve, and for whom? -->
+<!-- TODO: What problem does this project solve, and for whom? 
+    The problm is that some people have a hard time making websites and 
+    some don't even know where to start and some will rely on AI too much. With this project, people will just have the templates themselves and just paste it there.
+
+-->
 _Coming soon._
 
 ## What I built

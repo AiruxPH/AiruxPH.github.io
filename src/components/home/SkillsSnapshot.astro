@@ -5,14 +5,14 @@ import Button from '@/components/ui/Button.astro';
 import { skillGroups } from '@/data/skills';
 ---
 
-<section class="container section" aria-labelledby="skills-snapshot-title">
+<section class="container section" data-reveal aria-labelledby="skills-snapshot-title">
   <SectionHeading id="skills-snapshot-title" eyebrow="toolbox" title="What I work with">
     <Button href="/about#skills" variant="ghost" icon="lucide:arrow-right">More about me</Button>
   </SectionHeading>
   <ul class="groups">
     {
       skillGroups.map((group) => (
-        <li class="group">
+        <li class="group" data-interactive-card>
           <Icon name={group.icon} aria-hidden="true" />
           <h3>{group.name}</h3>
           <p class="muted mono">{group.items.slice(0, 4).join(' · ')}</p>

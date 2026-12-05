@@ -1,0 +1,225 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '@/data/site';
+import { skillGroups } from '@/data/skills';
+import { certifications } from '@/data/certifications';
+import { emails, socials } from '@/data/socials';
+import type { TerminalData } from '@/lib/client/terminal/terminalTypes';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
+const terminalData: TerminalData = {
+  name: site.name,
+  handle: site.handle,
+  role: site.role,
+  course: site.course,
+  year: site.year,
+  location: site.location,
+  motto: site.motto,
+  skills: skillGroups.map(({ name, items }) => ({ name, items })),
+  projects: projects.map((project) => ({
+    id: project.id,
+    title: project.data.title,
+    category: project.data.category,
+    summary: project.data.summary,
+  })),
+  certs: certifications.map(({ title, date, issuer }) => ({ title, date, issuer })),
+  emails,
+  socials: socials.map(({ label, handle }) => ({ label, handle })),
+};
+
+const quickCommands = ['help', 'about', 'projects', 'skills', 'certs', 'contact', 'theme', 'clear'];
+---
+
+<section class="container section" data-reveal aria-labelledby="terminal-heading">
+  <h2 id="terminal-heading" class="visually-hidden">Interactive portfolio terminal</h2>
+  <div class="terminal-window" data-terminal>
+    <div class="terminal-bar">
+      <div class="dots" aria-hidden="true">
+        <span class="dot-red"></span>
+        <span class="dot-yellow"></span>
+        <span class="dot-green"></span>
+      </div>
+      <p class="title mono">visitor@{site.handle.toLowerCase()}: ~</p>
+      <div class="chips" role="group" aria-label="Quick commands">
+        {
+          quickCommands.map((cmd) => (
+            <button type="button" class="chip mono" data-terminal-chip={cmd}>
+              {cmd}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="output mono" data-terminal-output aria-live="polite">
+      <p class="term-line term-accent">Welcome to {site.handle}'s interactive terminal.</p>
+      <p class="term-line term-muted">Type a command (try "help") or click a chip above. Press Tab to autocomplete.</p>
+    </div>
+
+    <form class="prompt-row mono" data-terminal-form autocomplete="off">
+      <label for="terminal-cmd" class="prompt-label">visitor@{site.handle.toLowerCase()}:~$</label>
+      <input
+        id="terminal-cmd"
+        type="text"
+        class="prompt-input"
+        data-terminal-input
+        placeholder="help"
+        spellcheck="false"
+        autocapitalize="off"
+      />
+    </form>
+  </div>
+</section>
+
+<script type="application/json" data-terminal-data set:html={JSON.stringify(terminalData)} />
+
+<script>
+  import { initTerminal } from '@/lib/client/terminal/initTerminal';
+  document.addEventListener('astro:page-load', initTerminal);
+</script>
+
+<style>
+  .section {
+    padding-block: var(--space-2) var(--space-7);
+  }
+
+  .terminal-window {
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+    box-shadow: var(--shadow-card);
+  }
+
+  .terminal-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .dot-red {
+    background: #ef4444;
+  }
+
+  .dot-yellow {
+    background: #eab308;
+  }
+
+  .dot-green {
+    background: #22c55e;
+  }
+
+  .title {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .chip {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-elevated);
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .output {
+    max-height: 270px;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-5);
+    display: grid;
+    gap: 0.3rem;
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .output :global(.term-line) {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .output :global(.term-accent) {
+    color: var(--color-accent);
+  }
+
+  .output :global(.term-muted) {
+    color: var(--color-text-muted);
+  }
+
+  .output :global(.term-error) {
+    color: #f87171;
+  }
+
+  .output :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .prompt-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+    font-size: var(--text-xs);
+  }
+
+  .prompt-label {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .prompt-input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .prompt-input:focus {
+    outline: none;
+  }
+
+  .prompt-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.55;
+  }
+</style>

@@ -25,7 +25,7 @@ interface Props {
 }
 
 const { project, previous, next } = Astro.props;
-const { title, summary, cover, live, source, category } = project.data;
+const { title, summary, cover, website, live, source, category } = project.data;
 const { Content } = await render(project);
 const ogImage = cover?.src;
 ---
@@ -37,7 +37,7 @@ const ogImage = cover?.src;
     <header class="head">
       <h1>{title}</h1>
       <p class="summary muted">{summary}</p>
-      <ProjectLinks live={live} source={source} />
+      <ProjectLinks website={website} live={live} source={source} />
     </header>
 
     <div class="cover">

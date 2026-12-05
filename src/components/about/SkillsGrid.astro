@@ -7,7 +7,7 @@ import { skillGroups } from '@/data/skills';
 <div class="grid">
   {
     skillGroups.map((group) => (
-      <article class="card">
+      <article class="card" data-interactive-card>
         <h3>
           <Icon name={group.icon} aria-hidden="true" />
           {group.name}

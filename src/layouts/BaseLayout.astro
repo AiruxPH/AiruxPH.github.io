@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
@@ -28,6 +29,7 @@ const props = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <ThemeScript />
     <Seo {...props} />
+    <ClientRouter />
   </head>
   <body>
     <SkipLink />
@@ -36,5 +38,14 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initCardGlow } from '@/lib/client/effects/initCardGlow';
+      import { initScrollReveal } from '@/lib/client/effects/initScrollReveal';
+
+      document.addEventListener('astro:page-load', () => {
+        initCardGlow();
+        initScrollReveal();
+      });
+    </script>
   </body>
 </html>

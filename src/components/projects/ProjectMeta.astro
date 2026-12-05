@@ -7,7 +7,7 @@ interface Props {
   data: CollectionEntry<'projects'>['data'];
 }
 
-const { category, stack, role, status } = Astro.props.data;
+const { category, stack, role, status, publication } = Astro.props.data;
 ---
 
 <dl class="meta">
@@ -19,6 +19,14 @@ const { category, stack, role, status } = Astro.props.data;
     <dt>Status</dt>
     <dd><Tag tone={status === 'live' ? 'success' : 'warning'}>{formatProjectStatus(status)}</Tag></dd>
   </div>
+  {
+    publication && (
+      <div>
+        <dt>Publication</dt>
+        <dd><Tag tone="success">{publication}</Tag></dd>
+      </div>
+    )
+  }
   {
     role && (
       <div>

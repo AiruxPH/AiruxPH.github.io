@@ -21,7 +21,10 @@ export function initProjectFilter(): void {
     if (updateUrl) syncCategoryParam(category);
   };
 
-  buttons.forEach((button) => button.addEventListener('click', () => select(button.dataset.filter ?? 'All', true)));
+  if (group.dataset.filterBound !== 'true') {
+    group.dataset.filterBound = 'true';
+    buttons.forEach((button) => button.addEventListener('click', () => select(button.dataset.filter ?? 'All', true)));
+  }
 
   const initial = new URLSearchParams(window.location.search).get('category');
   select(initial && valid.has(initial) ? initial : 'All', false);

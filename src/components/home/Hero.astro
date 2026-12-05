@@ -27,10 +27,6 @@ import profile from '@/assets/images/profile.jpg';
     <div class="frame">
       <Image src={profile} alt={`Portrait of ${site.name}`} widths={[280, 560]} sizes="280px" loading="eager" fetchpriority="high" />
     </div>
-    <div class="terminal mono" aria-hidden="true">
-      <p><span class="accent">$</span> whoami</p>
-      <p class="muted">{site.handle.toLowerCase()} — "{site.motto}"</p>
-    </div>
   </div>
 </section>
 
@@ -121,18 +117,6 @@ import profile from '@/assets/images/profile.jpg';
     object-fit: cover;
   }
 
-  .terminal {
-    position: absolute;
-    right: -24px;
-    bottom: -28px;
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-elevated);
-    box-shadow: var(--shadow-card);
-    font-size: var(--text-xs);
-  }
-
   @media (max-width: 860px) {
     .hero {
       grid-template-columns: 1fr;
@@ -143,11 +127,6 @@ import profile from '@/assets/images/profile.jpg';
     .portrait {
       order: -1;
       justify-self: start;
-    }
-
-    .terminal {
-      right: auto;
-      left: 55%;
     }
   }
 </style>
