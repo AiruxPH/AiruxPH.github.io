@@ -5,14 +5,15 @@ interface Props {
   website?: string;
   live?: string;
   source?: string;
+  paperUrl?: string;
 }
 
-const { website, live, source } = Astro.props;
+const { website, live, source, paperUrl } = Astro.props;
 const liveLabel = website ? 'Web app demo' : 'Live demo';
 ---
 
 {
-  (website || live || source) && (
+  (website || live || source || paperUrl) && (
     <div class="links">
       {website && (
         <Button href={website} icon="lucide:globe" external>
@@ -27,6 +28,11 @@ const liveLabel = website ? 'Web app demo' : 'Live demo';
       {source && (
         <Button href={source} variant="secondary" icon="simple-icons:github" external>
           Source code
+        </Button>
+      )}
+      {paperUrl && (
+        <Button href={paperUrl} variant="secondary" icon="lucide:book-open-text" external>
+          Read paper
         </Button>
       )}
     </div>

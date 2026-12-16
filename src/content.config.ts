@@ -16,6 +16,7 @@ const projects = defineCollection({
       live: z.url().optional(),
       source: z.url().optional(),
       publication: z.string().optional(),
+      paperUrl: z.url().optional(),
       cover: image().optional(),
       featured: z.boolean().default(false),
       order: z.number().int(),

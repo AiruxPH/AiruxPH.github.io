@@ -30,7 +30,7 @@ const href = `/projects/${project.id}`;
     <div class="meta">
       <Tag tone="accent">{category}</Tag>
       {status !== 'live' && <Tag tone="warning">{formatProjectStatus(status)}</Tag>}
-      {publication && <Tag tone="success">Paper forthcoming</Tag>}
+      {publication && <Tag tone="success">{publication}</Tag>}
     </div>
     <Heading class="title">
       <a href={href}>{title}</a>

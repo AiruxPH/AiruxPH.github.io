@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here with timestamps, reasons for change, and root causes for fixes.
 
+## [2.3.0] — Published FreshKeep Paper, Publications Section & ORCID (`remake/astro`)
+
+### 2026-12-16T21:10:00+08:00 — Published Research Paper Integration & ORCID
+- **Change:** Created `src/data/publications.ts` with the published IJETRM FreshKeep paper metadata (Vol. 10, Issue 12, Dec 2026, Article 11, pp. 125–137, DOI `10.5281/zenodo.25202454`, external article/PDF/issue links—no local PDF stored); added ORCID (`0009-0003-7811-0429`) to `src/data/socials.ts`; added `paperUrl` to `src/content.config.ts`; updated `src/content/projects/freshkeep.md` with the real stack (`Flutter`, `Dart`, `SQLite`, `Drift`, `ML Kit`), GitHub link, 55 physical checks, ISO/IEC 25010 (`n = 31`, `4.58 / 5.00`) evaluation, and published paper links; updated `ProjectCard.astro`, `ProjectLinks.astro`, `ProjectMeta.astro`, and `src/pages/projects/[slug].astro`; added `src/components/about/PublicationCard.astro` and `#publications` to `src/pages/about.astro`; added `pubs` / `papers` to the Home interactive terminal.
+- **Reason:** Replace the "Paper forthcoming" placeholder with the published IJETRM paper details, external links, evaluation findings, and ORCID profile across `/projects/freshkeep`, `/about`, `/contact`, SEO JSON-LD, and the Home terminal.
+
+---
+
 ## [2.2.0] — Terminal Boot Splash Opening Animation (`remake/astro`)
 
 ### 2026-12-16T20:58:00+08:00 — Session-Scoped Opening Boot Animation

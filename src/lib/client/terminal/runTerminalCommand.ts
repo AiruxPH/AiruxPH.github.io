@@ -34,6 +34,7 @@ export function runTerminalCommand(raw: string, data: TerminalData): TerminalCom
           { text: '  whoami / about   — Bio, course, location & motto' },
           { text: '  skills           — Technical skills by category' },
           { text: '  projects         — List all projects with links' },
+          { text: '  pubs             — Published research papers' },
           { text: '  certs            — Cisco CCNA certifications' },
           { text: '  contact          — Email addresses & social handles' },
           { text: '  theme [dark|light] — Switch colour theme' },
@@ -69,6 +70,20 @@ export function runTerminalCommand(raw: string, data: TerminalData): TerminalCom
           ...data.projects.map((p) => ({
             html: `  <a href="/projects/${escapeHtml(p.id)}">${escapeHtml(p.title)}</a> <span class="term-muted">[${escapeHtml(p.category)}]</span> — ${escapeHtml(p.summary)}`,
           })),
+        ],
+      };
+
+    case 'pubs':
+    case 'papers':
+      return {
+        lines: [
+          { text: `Publications (${data.pubs.length}):`, tone: 'accent' },
+          ...data.pubs.flatMap((pub) => [
+            { text: `  • ${pub.title}` },
+            {
+              html: `    <span class="term-muted">${escapeHtml(pub.venueShort)} · ${escapeHtml(pub.volumeIssue)}</span> · <a href="${escapeHtml(pub.articleUrl)}" target="_blank" rel="noopener noreferrer">Article</a> · <a href="${escapeHtml(pub.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI</a>`,
+            },
+          ]),
         ],
       };
 

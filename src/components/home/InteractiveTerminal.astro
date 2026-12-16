@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { site } from '@/data/site';
 import { skillGroups } from '@/data/skills';
 import { certifications } from '@/data/certifications';
+import { publications } from '@/data/publications';
 import { emails, socials } from '@/data/socials';
 import type { TerminalData } from '@/lib/client/terminal/terminalTypes';
 
@@ -28,6 +29,13 @@ const terminalData: TerminalData = {
     summary: project.data.summary,
   })),
   certs: certifications.map(({ title, date, issuer }) => ({ title, date, issuer })),
+  pubs: publications.map(({ title, venueShort, volumeIssue, doiUrl, articleUrl }) => ({
+    title,
+    venueShort,
+    volumeIssue,
+    doiUrl,
+    articleUrl,
+  })),
   emails,
   socials: socials.map(({ label, handle }) => ({ label, handle })),
 };
