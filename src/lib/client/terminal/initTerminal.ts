@@ -2,7 +2,7 @@ import { autocompleteCommand } from './autocompleteCommand';
 import { runTerminalCommand } from './runTerminalCommand';
 import type { TerminalData, TerminalLine } from './terminalTypes';
 
-const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects', 'certs', 'contact', 'theme', 'open', 'clear'];
+const COMMANDS = ['help', 'whoami', 'about', 'skills', 'projects', 'certs', 'contact', 'theme', 'intro', 'open', 'clear'];
 
 function appendLines(output: HTMLElement, lines: TerminalLine[]): void {
   for (const line of lines) {

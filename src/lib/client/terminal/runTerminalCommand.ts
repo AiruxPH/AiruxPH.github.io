@@ -1,4 +1,5 @@
 import { applyTheme } from '@/lib/client/theme/applyTheme';
+import { playIntroSplash } from '@/lib/client/intro/playIntroSplash';
 import type { TerminalCommandResult, TerminalData } from './terminalTypes';
 
 const ROUTES: Record<string, string> = {
@@ -36,6 +37,7 @@ export function runTerminalCommand(raw: string, data: TerminalData): TerminalCom
           { text: '  certs            — Cisco CCNA certifications' },
           { text: '  contact          — Email addresses & social handles' },
           { text: '  theme [dark|light] — Switch colour theme' },
+          { text: '  intro            — Replay the opening boot animation' },
           { text: '  open <page>      — Navigate (home, about, projects, gallery, contact)' },
           { text: '  clear            — Clear terminal output' },
         ],
@@ -94,6 +96,10 @@ export function runTerminalCommand(raw: string, data: TerminalData): TerminalCom
       applyTheme(next, true);
       return { lines: [{ text: `Theme set to ${next}.`, tone: 'accent' }] };
     }
+
+    case 'intro':
+      playIntroSplash(true);
+      return { lines: [{ text: 'Replaying boot sequence...', tone: 'accent' }] };
 
     case 'open': {
       const target = ROUTES[arg];
