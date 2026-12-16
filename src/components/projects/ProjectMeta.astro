@@ -7,7 +7,7 @@ interface Props {
   data: CollectionEntry<'projects'>['data'];
 }
 
-const { category, stack, role, status, publication } = Astro.props.data;
+const { category, stack, role, status, publication, paperUrl } = Astro.props.data;
 ---
 
 <dl class="meta">
@@ -23,7 +23,15 @@ const { category, stack, role, status, publication } = Astro.props.data;
     publication && (
       <div>
         <dt>Publication</dt>
-        <dd><Tag tone="success">{publication}</Tag></dd>
+        <dd>
+          {paperUrl ? (
+            <a href={paperUrl} target="_blank" rel="noopener noreferrer" class="pub-link">
+              <Tag tone="success">{publication}</Tag>
+            </a>
+          ) : (
+            <Tag tone="success">{publication}</Tag>
+          )}
+        </dd>
       </div>
     )
   }
@@ -70,5 +78,9 @@ const { category, stack, role, status, publication } = Astro.props.data;
     flex-wrap: wrap;
     gap: var(--space-2);
     margin: 0;
+  }
+
+  .pub-link {
+    text-decoration: none;
   }
 </style>

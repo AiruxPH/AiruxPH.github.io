@@ -11,6 +11,14 @@ export type TerminalCert = {
   issuer: string;
 };
 
+export type TerminalPub = {
+  title: string;
+  venueShort: string;
+  volumeIssue: string;
+  doiUrl: string;
+  articleUrl: string;
+};
+
 export type TerminalData = {
   name: string;
   handle: string;
@@ -22,6 +30,7 @@ export type TerminalData = {
   skills: { name: string; items: string[] }[];
   projects: TerminalProject[];
   certs: TerminalCert[];
+  pubs: TerminalPub[];
   emails: string[];
   socials: { label: string; handle: string }[];
 };

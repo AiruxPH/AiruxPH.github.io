@@ -5,8 +5,10 @@ import Bio from '@/components/about/Bio.astro';
 import SkillsGrid from '@/components/about/SkillsGrid.astro';
 import CertCard from '@/components/about/CertCard.astro';
 import CertModal from '@/components/about/CertModal.astro';
+import PublicationCard from '@/components/about/PublicationCard.astro';
 import HobbyList from '@/components/about/HobbyList.astro';
 import { certifications } from '@/data/certifications';
+import { publications } from '@/data/publications';
 ---
 
 <BaseLayout title="About" description="About Randy Calunod: IT student, developer and creative from Ozamiz City.">
@@ -17,6 +19,18 @@ import { certifications } from '@/data/certifications';
     <section id="skills" class="block" data-reveal aria-labelledby="skills-title">
       <SectionHeading id="skills-title" eyebrow="skills" title="Technical skills" description="Technologies and tools I use in coursework and projects." />
       <SkillsGrid />
+    </section>
+
+    <section id="publications" class="block" data-reveal aria-labelledby="pubs-title">
+      <SectionHeading
+        id="pubs-title"
+        eyebrow="research"
+        title="Publications"
+        description="Peer-reviewed research and published software studies."
+      />
+      <div class="pubs">
+        {publications.map((publication) => <PublicationCard publication={publication} />)}
+      </div>
     </section>
 
     <section id="certifications" class="block" data-reveal aria-labelledby="certs-title">
@@ -39,11 +53,17 @@ import { certifications } from '@/data/certifications';
   <CertModal />
 </BaseLayout>
 
+<script>
+  import { initCopyButtons } from '@/lib/client/clipboard/initCopyButtons';
+  document.addEventListener('astro:page-load', initCopyButtons);
+</script>
+
 <style>
   .block {
     margin-top: var(--space-9);
   }
 
+  .pubs,
   .certs {
     display: grid;
     grid-template-columns: 1fr;
