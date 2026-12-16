@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here with timestamps, reasons for change, and root causes for fixes.
 
+## [2.2.0] — Terminal Boot Splash Opening Animation (`remake/astro`)
+
+### 2026-12-16T20:58:00+08:00 — Session-Scoped Opening Boot Animation
+- **Change:** Added `src/components/layout/IntroScript.astro`, `src/components/layout/IntroSplash.astro`, and modular client helpers under `src/lib/client/intro/` (`introConstants.ts`, `dismissIntroSplash.ts`, `playIntroSplash.ts`, `initIntroSplash.ts`); wired both into `src/layouts/BaseLayout.astro`; added the `intro` command to `src/lib/client/terminal/runTerminalCommand.ts` and `initTerminal.ts`.
+- **Reason:** Give first-time session visitors a fast (~1.3s), skippable `>_ AiruxPH` terminal boot sequence with an upward curtain reveal while respecting `prefers-reduced-motion` and allowing replay via the Home terminal.
+
+---
+
 ## [2.1.0] — On-Site Certificates, Interactivity & FreshKeep (`remake/astro`)
 
 ### 2026-12-04T22:22:00+08:00 — On-Site Cisco CCNA Certificate Viewer (`/about`)

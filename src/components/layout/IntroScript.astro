@@ -1,0 +1,16 @@
+---
+/**
+ * Blocking inline script: enables the boot splash before first paint once per session
+ * (unless prefers-reduced-motion is set). Keep storage key in sync with introConstants.ts.
+ */
+---
+
+<script is:inline>
+  (function () {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (sessionStorage.getItem('airux-intro-seen')) return;
+      document.documentElement.dataset.intro = 'active';
+    } catch (e) {}
+  })();
+</script>
